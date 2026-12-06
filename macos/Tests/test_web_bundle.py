@@ -21,7 +21,7 @@ class WebBundleTests(unittest.TestCase):
             for reference in re.findall(r'(?:src|href)=[\'"]([^\'"]+)', html):
                 self.assertNotRegex(reference, r"^https?://")
                 self.assertTrue((output / reference.split("?")[0]).is_file(), reference)
-            for relative in ["style.css", "js/terminal.js", "js/vim-editor.js", "pic/girl.png"]:
+            for relative in ["style.css", "favicon.ico", "js/terminal.js", "js/vim-editor.js", "pic/girl.png", "pic/favicon-32x32.png"]:
                 self.assertEqual((output / relative).read_bytes(), (MACOS.parent / relative).read_bytes())
             self.assertFalse((output / "blog.html").exists())
 

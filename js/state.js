@@ -22,7 +22,7 @@ const promptEl = document.getElementById('terminal-prompt');
 // ─── Shared helpers ──────────────────────────────────────────────────────────
 
 function requireLogin() {
-  if (!currentUser) { print('You must be logged in. Use  login <email> <password>', 'error'); return false; }
+  if (!currentUser) { print('You must be logged in. Use  login <email>', 'error'); return false; }
   return true;
 }
 

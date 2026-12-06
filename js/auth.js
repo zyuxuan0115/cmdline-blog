@@ -73,10 +73,22 @@ async function authRegister(args) {
   };
 }
 
-async function authLogin(args) {
-  const parts = args.trim().split(/\s+/);
-  if (parts.length < 2 || !parts[1]) { print('Usage: login <email> <password>', 'error'); return; }
-  const [email, password] = parts;
+function authLogin(args) {
+  const email = args.trim();
+  if (!email || /\s/.test(email)) { print('Usage: login <email> (then enter your password)', 'error'); return; }
+  print('Please enter your password (Esc or Ctrl+C to cancel):', 'info');
+  input.type = 'password';
+  input.autocomplete = 'current-password';
+  input.focus();
+  pendingAction = async (password) => {
+    input.type = 'text';
+    input.autocomplete = 'off';
+    if (!password) { print('Login cancelled.', 'muted'); return; }
+    await signIn(email, password);
+  };
+}
+
+async function signIn(email, password) {
   print(`Signing in…`, 'muted');
   try {
     const cred = await _auth.signInWithEmailAndPassword(email, password);

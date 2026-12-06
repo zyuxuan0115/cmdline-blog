@@ -33,6 +33,7 @@ def prepare(output=OUTPUT):
     output.mkdir(parents=True)
     (output / "index.html").write_text(html)
     shutil.copy2(REPO / "style.css", output / "style.css")
+    shutil.copy2(REPO / "favicon.ico", output / "favicon.ico")
     for name in ("js", "fonts", "pic"):
         shutil.copytree(REPO / name, output / name, ignore=shutil.ignore_patterns(".*"))
     for asset in manifest:

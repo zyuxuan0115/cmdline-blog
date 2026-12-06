@@ -23,6 +23,7 @@ enum CheckRoutes {
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: fixture) }
         try Data("<h1>Bundled UI</h1>".utf8).write(to: root.appendingPathComponent("index.html"))
+        try Data([0, 0, 1, 0]).write(to: root.appendingPathComponent("favicon.ico"))
         try Data("secret".utf8).write(to: fixture.appendingPathComponent("secret.html"))
         try FileManager.default.createSymbolicLink(at: root.appendingPathComponent("link.html"), withDestinationURL: fixture.appendingPathComponent("secret.html"))
 
@@ -32,6 +33,8 @@ enum CheckRoutes {
         }
         precondition(response("/").status == 200)
         precondition(response("/index.html?v=8").status == 200)
+        let favicon = response("/favicon.ico")
+        precondition(favicon.status == 200 && favicon.contentType == "image/x-icon")
         precondition(response("/missing.js").status == 404)
         precondition(response("/../secret.html").status == 403)
         precondition(response("/%2e%2e/secret.html").status == 403)

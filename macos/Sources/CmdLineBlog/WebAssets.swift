@@ -45,6 +45,7 @@ struct WebAssets {
             "js": "application/javascript; charset=utf-8", "json": "application/json",
             "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
             "gif": "image/gif", "webp": "image/webp", "svg": "image/svg+xml",
+            "ico": "image/x-icon",
             "woff2": "font/woff2", "woff": "font/woff", "ttf": "font/ttf"
         ]
         guard let type = types[file.pathExtension.lowercased()], let data = try? Data(contentsOf: file) else { return error(404) }

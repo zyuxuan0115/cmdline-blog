@@ -6,7 +6,7 @@ what you like as a plain, readable blog page. Built with vanilla JavaScript and
 Firebase (Firestore, Auth, Cloud Functions, Hosting).
 
 The native macOS client lives in [`macos/`](macos/README.md). It uses the same
-hosted web app and opens `blog <username>` previews in the system default browser.
+web UI bundled inside the app and opens online `blog <username>` previews in the system default browser.
 Build it with `cd macos && bash build.sh`.
 
 ## Project Structure
@@ -85,7 +85,7 @@ Build it with `cd macos && bash build.sh`.
 | Command | Description |
 |---------|-------------|
 | `register <email> <password> <username>` | Create an account (requires an invitation code) |
-| `login <email> <password>` | Sign in |
+| `login <email>` | Sign in; enter your password at the masked prompt (Esc or Ctrl+C cancels) |
 | `logout` | Sign out |
 | `unregister` | Delete your account |
 | `whoami` | Show the current user |

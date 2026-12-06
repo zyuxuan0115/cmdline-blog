@@ -352,13 +352,16 @@ function runCommand(raw) {
   const trimmed = raw.trim();
   if (!trimmed) return;
 
-  print(`$ ${trimmed}`, 'cmd');
-  cmdHistory.unshift(trimmed);
-  historyIndex = -1;
-
   const spaceIdx = trimmed.indexOf(' ');
   const cmd  = spaceIdx === -1 ? trimmed : trimmed.slice(0, spaceIdx);
   const args = spaceIdx === -1 ? ''      : trimmed.slice(spaceIdx + 1);
+
+  // Old-style login commands may still be pasted. Never echo or remember
+  // anything after the email, even though that syntax is no longer accepted.
+  const recorded = cmd === 'login' ? ['login', args.trim().split(/\s+/)[0]].filter(Boolean).join(' ') : trimmed;
+  print(`$ ${recorded}`, 'cmd');
+  cmdHistory.unshift(recorded);
+  historyIndex = -1;
 
   if (COMMANDS[cmd]) {
     COMMANDS[cmd](args);
@@ -368,7 +371,18 @@ function runCommand(raw) {
 }
 
 input.addEventListener('keydown', e => {
+  if (e.isComposing) return;
+  if (pendingAction && input.type === 'password'
+      && (e.key === 'Escape' || (e.ctrlKey && e.key.toLowerCase() === 'c'))) {
+    e.preventDefault();
+    input.value = '';
+    const action = pendingAction;
+    pendingAction = null;
+    action('');
+    return;
+  }
   if (e.key === 'Enter') {
+    e.preventDefault();
     const val = input.value;
     input.value = '';
     if (pendingAction) {
@@ -380,12 +394,14 @@ input.addEventListener('keydown', e => {
     }
   } else if (e.key === 'ArrowUp') {
     e.preventDefault();
+    if (pendingAction) return;
     if (historyIndex < cmdHistory.length - 1) {
       historyIndex++;
       input.value = cmdHistory[historyIndex];
     }
   } else if (e.key === 'ArrowDown') {
     e.preventDefault();
+    if (pendingAction) return;
     if (historyIndex > 0) {
       historyIndex--;
       input.value = cmdHistory[historyIndex];

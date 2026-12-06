@@ -14,6 +14,7 @@ app="$staging/CmdLine Blog.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$bin_dir/CmdLineBlog" "$app/Contents/MacOS/"
 cp Info.plist "$app/Contents/Info.plist"
+cp AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
 # The app resolves its SwiftPM resource bundle from Contents/Resources.
 for bundle in "$bin_dir/"*.bundle; do
     [ -d "$bundle" ] || continue
